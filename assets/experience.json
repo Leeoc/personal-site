@@ -2,7 +2,7 @@
   {
     "title": "Rapid7",
     "position": "SEII",
-    "text": "In my initial role as a Software Engineer I at Rapid7, I contributed to the development of a new suite of APIs for our on-premises vulnerability management application. This experience provided me with valuable insights into designing thoughtful RESTful endpoints for both our customers and internal teams. Additionally, it enabled me to enhance my SQL knowledge, as all queries were manually written. As a Software Engineer II, I have been primarily involved with improving our on premise vulnerability management software, including the upgrade to Java 17 and the migration to Spring Boot. Furthermore, I have worked on cloud applications such as the update server, where I implemented significant improvements in its performance and memory efficiency. These improvements were complemented by the integration of monitoring and alerting capabilities via Grafana, Alloy, and OTEL.  Throughout my time I have mentored and supported junior developers, helping them grow their skills and confidence. I continue to  push for a better development experience including tooling for deployments, swagger API documentation and automatic obfuscation of customer data"
+    "text": "At Rapid7, I built APIs for our vulnerability management platform, improved SQL queries, and enhanced cloud app performance. I integrated monitoring and alerting with Grafana and Alloy, and mentored junior developers. I focused on better developer tooling and documentation."
   },
   {
     "title": "cloudsmith",
