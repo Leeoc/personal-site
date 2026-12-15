@@ -1,0 +1,27 @@
+[
+  {
+    "title": "Whitespace",
+    "position": "Software engineer, since January 2025",
+    "text": "I'm working on Collective, a graph-based decision intelligence platform. It connects what an organisation knows, so its people can make better decisions, faster."
+  },
+  {
+    "title": "Rapid7",
+    "position": "SEII",
+    "text": "I built APIs for the vulnerability management platform, improved SQL queries, set up monitoring and alerting with Grafana and Alloy, and mentored junior developers."
+  },
+  {
+    "title": "Cloudsmith",
+    "position": "Associate software engineer",
+    "text": "I joined straight from university and worked on the main platform with Python and Django, the React frontend, and open-source tools, including a Terraform provider in Go."
+  },
+  {
+    "title": "PwC",
+    "position": "Intern software engineer",
+    "text": "A year-long placement in Belfast, working with Python, Express.js and React, and building web components with Stencil.js."
+  },
+  {
+    "title": "Exploristics",
+    "position": "Junior software engineer",
+    "text": "A summer internship using the AWS CDK in Python to build a CloudWatch dashboard for costs, usage and errors."
+  }
+]

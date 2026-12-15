@@ -1,0 +1,81 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@800&display=swap');
+@import "tailwindcss";
+
+@font-face {
+    font-family: 'Overused Grotesk';
+    src: url('../assets/fonts/OverusedGrotesk-Regular.woff2') format('woff2'),
+        url('../assets/fonts/OverusedGrotesk-Regular.woff') format('woff');
+    font-weight: 400;
+    font-style: normal;
+}
+
+@theme {
+    --color-black: #171717;
+    --color-white: #f8f4ec;
+    --color-pink: #cf2a63;
+    --color-sky: #a9d3ee;
+
+    /* these swap between light and dark mode */
+    --color-paper: light-dark(var(--color-white), var(--color-black));
+    --color-ink: light-dark(var(--color-black), var(--color-white));
+    --color-code: light-dark(#ece5d7, #262523);
+
+    --font-grotesk: 'Overused Grotesk', sans-serif;
+    --font-syne: 'Syne', sans-serif;
+}
+
+/* body text; everything else is Syne */
+@utility copy {
+    font-family: var(--font-grotesk);
+    font-weight: 400;
+    letter-spacing: -0.3px;
+}
+
+/* page margins, with content up to 1240px wide */
+@utility gutter {
+    padding-inline: max(clamp(24px, 4vw, 50px), calc((100% - 1240px) / 2));
+}
+
+@utility link {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+}
+
+/* follows the device until the visitor uses the toggle, see ThemeToggle.astro */
+:root {
+    color-scheme: light dark;
+}
+
+:root[data-theme='light'] {
+    color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+    color-scheme: dark;
+}
+
+body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-syne);
+    font-weight: 800;
+    -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+    outline: 3px solid var(--color-pink);
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
+/* the wide headings need a little less room on the smallest phones */
+@media (max-width: 379px) {
+    html {
+        font-size: 84%;
+    }
+}
