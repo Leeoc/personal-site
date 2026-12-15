@@ -12,9 +12,9 @@ const posts = await getPosts();
     Notes on building software, newest first. Follow along by <a href="/rss.xml" class="link">RSS</a> if that's your thing.
   </p>
 
-  {posts.map((post) => (
+  {posts.map((post, i) => (
     <a href={`/blog/${post.id}/`} class="group grid gap-4.5 py-6.5 border-t-3 border-ink md:grid-cols-[360px_1fr] md:items-center md:gap-11 md:py-8">
-      <PostArt post={post} />
+      <PostArt post={post} priority={i === 0} />
       <div class="min-w-0">
         <time datetime={post.data.pubDate.toISOString()} class="copy block mb-2 text-[1.125rem] opacity-80">{formatDate(post.data.pubDate)}</time>
         <h2 class="mb-2.5 text-[clamp(1.5625rem,2.5vw,2.25rem)]/[1.15] underline-offset-6 group-hover:underline">{post.data.title}</h2>

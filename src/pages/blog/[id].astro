@@ -23,7 +23,7 @@ const { Content } = await render(post);
     <a href="/blog/" class="link inline-flex items-center h-11 text-[1.125rem]">All posts</a>
     <h1 class="my-4 text-[clamp(1.9375rem,3.8vw,3.25rem)]/[1.12]">{title}</h1>
     <time datetime={pubDate.toISOString()} class="copy block mb-8 text-[1.125rem] opacity-80">{formatDate(pubDate)}</time>
-    {coverImage && <div class="mb-9"><PostArt post={post} /></div>}
+    {coverImage && <div class="mb-9"><PostArt post={post} priority /></div>}
 
     <div class="post copy">
       <Content />
@@ -55,9 +55,13 @@ const { Content } = await render(post);
     & :global(li + li) { margin-top: 0.5rem; }
     & :global(blockquote) { border-left: 3px solid; padding-left: 1.25rem; }
     & :global(hr) { margin-block: 2.75rem; border-top: 3px solid; opacity: 0.25; }
+    & :global(table) { display: block; overflow-x: auto; }
+    & :global(:is(th, td)) { padding: 0.5rem 1rem; border: 1px solid; text-align: left; }
     & :global(img) { border-radius: 20px; }
     & :global(code) { font-size: 0.85em; background: var(--color-code); padding: 0.15em 0.35em; border-radius: 5px; }
     & :global(pre) { padding: 1.25rem 1.5rem; font-size: 1rem; overflow-x: auto; border-radius: 16px; background: var(--color-code) !important; }
+    /* the theme's comment grey is a little too faint on this background */
+    & :global(span[style*='#66707B']) { color: light-dark(#57606a, #bdc4cc) !important; }
     & :global(pre code) { padding: 0; font-size: inherit; }
   }
 </style>

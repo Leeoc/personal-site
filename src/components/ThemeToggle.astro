@@ -2,7 +2,7 @@
 /** A sky where the sun slides across and becomes the moon. Full width in the phone menu, small in the wide header. */
 ---
 
-<button id="theme-toggle" type="button" aria-label="Switch between light and dark mode" class="flex items-center w-full mt-4 cursor-pointer md:w-auto md:h-11 md:mt-0">
+<button id="theme-toggle" type="button" aria-label="Dark mode" class="flex items-center w-full mt-4 cursor-pointer md:w-auto md:h-11 md:mt-0">
   <span class="sky">
     <span class="stars"></span>
     <span class="sun"></span>
@@ -140,11 +140,19 @@
   const root = document.documentElement;
   const button = document.querySelector('#theme-toggle')!;
 
+  const setTheme = (theme: string) => {
+    root.dataset.theme = theme;
+    button.setAttribute('aria-pressed', String(theme === 'dark'));
+  };
+  setTheme(root.dataset.theme!);
+
   button.addEventListener('click', () => {
     const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
     const apply = () => {
-      root.dataset.theme = theme;
-      localStorage.setItem('theme', theme);
+      setTheme(theme);
+      try {
+        localStorage.setItem('theme', theme);
+      } catch {} // storage can be blocked
     };
 
     if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return apply();
@@ -157,6 +165,9 @@
 
   // Keep following the device until the visitor has picked a theme.
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (event) => {
-    if (!localStorage.getItem('theme')) root.dataset.theme = event.matches ? 'dark' : 'light';
+    try {
+      if (localStorage.getItem('theme')) return;
+    } catch {} // storage can be blocked
+    setTheme(event.matches ? 'dark' : 'light');
   });
 </script>

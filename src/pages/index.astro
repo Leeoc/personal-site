@@ -18,7 +18,7 @@ const posts = (await getPosts()).slice(0, 6);
       <a href="/blog/" class="link flex-none text-[1.125rem]">See all</a>
     </div>
     <div class:list={['grid gap-10 md:grid-cols-2 md:gap-x-12 md:gap-y-14', posts.length > 2 && 'lg:grid-cols-3 lg:gap-x-10']}>
-      {posts.map((post) => <PostCard post={post} />)}
+      {posts.map((post, i) => <PostCard post={post} priority={i === 0} />)}
     </div>
   </section>
 </Base>

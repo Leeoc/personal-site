@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import grotesk from '../assets/fonts/OverusedGrotesk-Regular.woff2?url';
+import syne from '../assets/fonts/Syne-ExtraBold.woff2?url';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
@@ -29,10 +31,13 @@ const url = new URL(Astro.url.pathname, Astro.site);
     <script is:inline>
       // Runs before the page is drawn, so the wrong theme never flashes.
       document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      document.documentElement.dataset.theme = localStorage.getItem('theme') ?? document.documentElement.dataset.theme;
+      try {
+        document.documentElement.dataset.theme = localStorage.getItem('theme') ?? document.documentElement.dataset.theme;
+      } catch {} // storage can be blocked
     </script>
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    {[syne, grotesk].map((font) => <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />)}
     <link rel="canonical" href={url} />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="any" />
     <link rel="alternate" type="application/rss+xml" title="Lee O'Connell" href="/rss.xml" />

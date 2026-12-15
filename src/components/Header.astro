@@ -89,6 +89,26 @@ const links = [
     }
   }
 
+  /* Safari before 17.5: no burger or theme toggle, just the links on their own row. */
+  @supports not (color: light-dark(#000, #fff)) {
+    header { flex-wrap: wrap; }
+    .burger,
+    #menu :global(#theme-toggle) { display: none; }
+
+    #menu {
+      position: static;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 1.75rem;
+      width: auto;
+      padding: 0;
+      border: 0;
+      font-size: 1.0625rem;
+      opacity: 1;
+      translate: 0;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .burger,
     #menu { transition: none; }
