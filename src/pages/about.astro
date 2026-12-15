@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import Desk from '../assets/desk.svg';
+import jobs from '../data/experience.json';
+
+const skills = {
+  Languages: ['Python', 'Go', 'Java', 'JavaScript', 'SQL'],
+  Frameworks: ['Django', 'React', 'Spring Boot'],
+  Cloud: ['AWS', 'Terraform'],
+};
+const heading = 'text-[clamp(1.625rem,2.6vw,2.25rem)]/[1.2]';
+const body = 'copy text-[clamp(1.1875rem,1.55vw,1.375rem)]/[1.5]';
+---
+
+<Base title="About me" description="Lee O'Connell is a software engineer in Belfast with five years of experience.">
+  <section class="grid gap-9 pt-5 pb-14 md:grid-cols-2 md:gap-16 md:pt-8 md:pb-22">
+    <div>
+      <h1 class="mb-5 text-[clamp(2.375rem,4.85vw,4.375rem)]/[1.08]">About me</h1>
+      <p class:list={[body, 'mb-4']}>I'm Lee, a software engineer in Belfast with five years of experience. Most of my work has been on backend systems: APIs, databases, and the cloud services that keep them running.</p>
+      <p class={body}>I like good developer tools, clear documentation, and helping newer developers find their feet. This blog is where I write down what I learn.</p>
+    </div>
+    <Desk class="block w-full h-auto self-start rounded-[20px] md:rounded-[28px]" />
+  </section>
+
+  <section class="pb-14 md:pb-22">
+    <h2 class:list={[heading, 'mb-5']}>Where I've worked</h2>
+    {jobs.map(({ title, position, text }) => (
+      <article class="grid gap-4.5 py-6 border-t-3 border-ink md:grid-cols-[1fr_2fr] md:gap-10">
+        <div>
+          <h3 class="mb-1 text-[clamp(1.375rem,2vw,1.75rem)]/[1.2]">{title}</h3>
+          <p class="copy text-[1.1875rem] opacity-80">{position}</p>
+        </div>
+        <p class={body}>{text}</p>
+      </article>
+    ))}
+  </section>
+
+  <section>
+    <h2 class:list={[heading, 'mb-6']}>What I work with</h2>
+    <div class="grid gap-10 md:grid-cols-3">
+      {Object.entries(skills).map(([group, names]) => (
+        <div>
+          <h3 class="mb-3.5 text-[1.25rem]/[1.2]">{group}</h3>
+          <ul class="copy flex flex-wrap gap-2.5 text-[1.1875rem]">
+            {names.map((name) => <li class="px-4.5 py-1.5 border-2 border-ink rounded-full">{name}</li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+</Base>

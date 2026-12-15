@@ -25,3 +25,6 @@ Thumbs.db
 
 # Coverage
 coverage/
+
+# Astro generated types
+.astro/

@@ -1,0 +1,173 @@
+---
+/** A sky where the sun slides across and becomes the moon. Full width in the phone menu, small in the wide header. */
+---
+
+<button id="theme-toggle" type="button" aria-label="Dark mode" class="flex items-center w-full mt-4 cursor-pointer md:w-auto md:h-11 md:mt-0">
+  <span class="sky">
+    <span class="stars"></span>
+    <span class="sun"></span>
+    <!-- Belfast's shipyard cranes. Wider than any phone, so the sides are cropped. Only in the phone menu. -->
+    <svg class="view md:hidden" width="720" height="62" viewBox="0 0 720 62" aria-hidden="true">
+      <path class="hills" d="M0 62V50Q60 34 130 46T250 48Q300 32 350 42T450 46Q510 34 570 46T720 44V62Z" />
+      <g fill="#f4b92f">
+        <path d="M318 26h58v5h-58zM323 31h5l-2 31h-6zM364 31h5l5 31h-6z" />
+        <path d="M400 37h38v4h-38zM403 41h4l-1 21h-5zM430 41h4l4 21h-5z" />
+      </g>
+      <path stroke="#171717" d="M346 31v9M418 41v6" />
+      <path fill="#cf2a63" d="M341 40h10v7h-10zM414 47h8v5h-8z" />
+      <g class="clouds">
+        <path d="M262 26a6 6 0 0 1 1-12 9 9 0 0 1 17-2 7 7 0 0 1 8 14z" />
+        <path d="M393 22a5 5 0 0 1 1-10 8 8 0 0 1 15-2 6 6 0 0 1 7 12z" />
+        <path d="M468 32a5 5 0 0 1 1-10 8 8 0 0 1 15-2 6 6 0 0 1 7 12z" />
+      </g>
+    </svg>
+    <!-- The wide header only has room for one crane, which swaps sides with the sun. -->
+    <svg class="absolute inset-0 max-md:hidden" width="64" height="34" aria-hidden="true">
+      <path class="hills" d="M0 34V27Q16 21 32 26T64 25V34Z" />
+      <g class="crane">
+        <path fill="#f4b92f" d="M0 15h22v3H0zM2 18h3l-1 16H1zM17 18h3l1 16h-3z" />
+        <path stroke="#171717" d="M11 18v4" />
+        <path fill="#cf2a63" d="M9 22h4v4H9z" />
+      </g>
+    </svg>
+  </span>
+</button>
+
+<style>
+  .sky {
+    --night: #2b4c9b;
+    --u: 1.8px;
+    container-type: inline-size;
+    position: relative;
+    display: block;
+    width: 100%;
+    height: calc(34 * var(--u));
+    border-radius: calc(17 * var(--u));
+    overflow: hidden;
+    background: light-dark(var(--color-sky), var(--night));
+  }
+
+  @media (width >= 48rem) {
+    .sky {
+      --u: 1px;
+      width: 64px;
+    }
+  }
+
+  .sun,
+  .sun::after,
+  .stars {
+    position: absolute;
+    border-radius: 50%;
+    transition: translate 0.5s, background-color 0.5s, opacity 0.5s;
+  }
+
+  .sun {
+    top: calc(5 * var(--u));
+    left: calc(5 * var(--u));
+    width: calc(24 * var(--u));
+    height: calc(24 * var(--u));
+    overflow: hidden;
+    background: #f4b92f;
+  }
+
+  .view {
+    position: absolute;
+    bottom: 0;
+    left: calc(50% - 360px);
+    max-width: none;
+  }
+
+  .hills { fill: light-dark(#7faed3, #1a2f6b); }
+
+  .clouds {
+    fill: var(--color-white);
+    transition: translate 0.5s, opacity 0.5s;
+  }
+
+  .crane {
+    translate: 34px;
+    transition: translate 0.5s;
+  }
+
+  /* slides over the sun to leave a crescent */
+  .sun::after {
+    content: '';
+    top: calc(-5 * var(--u));
+    left: calc(8 * var(--u));
+    width: calc(22 * var(--u));
+    height: calc(22 * var(--u));
+    background: var(--night);
+    translate: calc(24 * var(--u)) calc(-10 * var(--u));
+  }
+
+  .stars {
+    top: 9px;
+    left: 12px;
+    width: 3px;
+    height: 3px;
+    color: var(--color-white);
+    background: currentColor;
+    /* the ones past 18px only fit in the phone menu */
+    box-shadow: 14px 3px, 5px 12px, 18px 14px, 52px 18px, 78px 2px, 104px 10px, 139px 4px, 166px 12px, 193px 2px, 222px 17px;
+    opacity: 0;
+  }
+
+  /* only the sky above the crane is free */
+  @media (width >= 48rem) {
+    .stars { box-shadow: 9px -4px, 17px 1px; }
+  }
+
+  :global([data-theme='dark']) {
+    & .sun { translate: calc(100cqw - 34 * var(--u)); background: var(--color-white); }
+    & .sun::after { translate: 0 0; }
+    & .stars { opacity: 1; }
+    & .clouds { translate: 30px; opacity: 0; }
+    & .crane { translate: 8px; }
+  }
+
+  /* the new theme spreads out from the button */
+  :global(::view-transition-old(root)) { animation: none; }
+  :global(::view-transition-new(root)) { animation: spread 0.6s ease-in-out; }
+
+  @keyframes spread {
+    from { clip-path: circle(0 at var(--toggle-x) var(--toggle-y)); }
+    to { clip-path: circle(150vmax at var(--toggle-x) var(--toggle-y)); }
+  }
+</style>
+
+<script>
+  const root = document.documentElement;
+  const button = document.querySelector('#theme-toggle')!;
+
+  const setTheme = (theme: string) => {
+    root.dataset.theme = theme;
+    button.setAttribute('aria-pressed', String(theme === 'dark'));
+  };
+  setTheme(root.dataset.theme!);
+
+  button.addEventListener('click', () => {
+    const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    const apply = () => {
+      setTheme(theme);
+      try {
+        localStorage.setItem('theme', theme);
+      } catch {} // storage can be blocked
+    };
+
+    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return apply();
+
+    const { left, top, width, height } = button.getBoundingClientRect();
+    root.style.setProperty('--toggle-x', `${left + width / 2}px`);
+    root.style.setProperty('--toggle-y', `${top + height / 2}px`);
+    document.startViewTransition(apply);
+  });
+
+  // Keep following the device until the visitor has picked a theme.
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (event) => {
+    try {
+      if (localStorage.getItem('theme')) return;
+    } catch {} // storage can be blocked
+    setTheme(event.matches ? 'dark' : 'light');
+  });
+</script>

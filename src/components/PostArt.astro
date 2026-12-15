@@ -1,0 +1,24 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+  /** For a cover that shows without scrolling. */
+  priority?: boolean;
+}
+
+const { post, priority } = Astro.props;
+const { id, data } = post;
+
+// Posts without a cover get a coloured tile. Using the id keeps a post's colour the same forever.
+const tiles = ['bg-ink text-paper', 'bg-pink text-white', 'bg-sky text-black'];
+---
+
+<div class="aspect-3/2 rounded-[20px] overflow-hidden">
+  {data.coverImage ? (
+    <Image src={data.coverImage} alt={data.coverImageAlt ?? ''} width={1480} priority={priority} class="block size-full object-cover" />
+  ) : (
+    <div class:list={['size-full flex items-end p-6', tiles[id.length % tiles.length]]}><slot /></div>
+  )}
+</div>
