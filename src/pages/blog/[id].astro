@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import PostArt from '../../components/PostArt.astro';
+import Reactions from '../../components/Reactions.astro';
 import { formatDate, getPosts } from '../../lib/posts';
 
 export async function getStaticPaths() {
@@ -28,6 +29,8 @@ const { Content } = await render(post);
     <div class="post copy">
       <Content />
     </div>
+
+    <Reactions id={post.id} />
 
     {next !== post && (
       <div class="mt-14 pt-7 border-t-3 border-ink">
