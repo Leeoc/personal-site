@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import Desk from '../assets/desk.svg';
 import jobs from '../data/experience.json';
 
 const skills = {
@@ -13,13 +12,10 @@ const body = 'copy text-[clamp(1.1875rem,1.55vw,1.375rem)]/[1.5]';
 ---
 
 <Base title="About me" description="Lee O'Connell is a software engineer in Belfast with five years of experience.">
-  <section class="grid gap-9 pt-5 pb-14 md:grid-cols-2 md:gap-16 md:pt-8 md:pb-22">
-    <div>
+  <section class="max-w-[820px] pt-5 pb-14 md:pt-8 md:pb-22">
       <h1 class="mb-5 text-[clamp(2.375rem,4.85vw,4.375rem)]/[1.08]">About me</h1>
       <p class:list={[body, 'mb-4']}>I'm Lee, a software engineer in Belfast with five years of experience. Most of my work has been on backend systems: APIs, databases, and the cloud services that keep them running.</p>
       <p class={body}>I like good developer tools, clear documentation, and helping newer developers find their feet. This blog is where I write down what I learn.</p>
-    </div>
-    <Desk class="block w-full h-auto self-start rounded-[20px] md:rounded-[28px]" />
   </section>
 
   <section class="pb-14 md:pb-22">

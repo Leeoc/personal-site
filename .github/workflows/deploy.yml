@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Picks up changes to projects on GitHub. GitHub pauses this after 60 days without a commit.
+  schedule:
+    - cron: '17 5 * * *'
 
 permissions:
   contents: read
@@ -18,6 +21,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v7
       - uses: withastro/action@v6

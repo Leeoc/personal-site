@@ -4,6 +4,8 @@ import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
   site: 'https://leeoconnell.co.uk',
+  // project covers, see src/lib/projects.ts
+  image: { domains: ['raw.githubusercontent.com'] },
   integrations: [sitemap()],
   markdown: {
     shikiConfig: {

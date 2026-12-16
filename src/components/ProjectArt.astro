@@ -1,0 +1,18 @@
+---
+import { Image } from 'astro:assets';
+import type { Project } from '../lib/projects';
+
+interface Props {
+  project: Project;
+}
+
+const { name, cover } = Astro.props.project;
+---
+
+<div class="aspect-3/2 rounded-[20px] overflow-hidden">
+  {cover ? (
+    <Image src={cover} alt={`Screenshot of ${name}`} inferSize class="block size-full object-cover" />
+  ) : (
+    <div class="size-full flex items-end p-6 bg-sky text-black text-[clamp(1.75rem,3vw,2.75rem)]/[1.1]" aria-hidden="true">{name}</div>
+  )}
+</div>

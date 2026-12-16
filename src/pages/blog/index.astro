@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Empty from '../../components/Empty.astro';
 import PostArt from '../../components/PostArt.astro';
 import { formatDate, getPosts } from '../../lib/posts';
 
@@ -12,6 +13,7 @@ const posts = await getPosts();
     Notes on building software, newest first. Follow along by <a href="/rss.xml" class="link">RSS</a> if that's your thing.
   </p>
 
+  {posts.length === 0 && <Empty title="No posts yet">The first one is on its way.</Empty>}
   {posts.map((post, i) => (
     <a href={`/blog/${post.id}/`} class="group grid gap-4.5 py-6.5 border-t-3 border-ink md:grid-cols-[360px_1fr] md:items-center md:gap-11 md:py-8">
       <PostArt post={post} priority={i === 0} />
