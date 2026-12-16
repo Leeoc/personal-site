@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import Empty from '../components/Empty.astro';
+import TilCard from '../components/TilCard.astro';
+import { getTils } from '../lib/posts';
+const tils = await getTils();
+---
+
+<Base title="Today I learned" description="Small things Lee O'Connell learned along the way.">
+  <h1 class="pt-6 text-[clamp(2.375rem,4.85vw,4.375rem)]/[1.08] md:pt-14">Today I learned</h1>
+  <p class="copy mt-4 mb-8 max-w-[34em] text-[clamp(1.1875rem,1.55vw,1.375rem)]/[1.5] md:mb-11">One small thing at a time.</p>
+  {tils.length === 0 && <Empty title="Nothing here yet">I'm still learning. The first one is on its way, and in the meantime there's <a href="/blog/" class="link">the blog</a>.</Empty>}
+  <div class="grid gap-4 sm:grid-cols-2 md:gap-5 lg:grid-cols-3">
+    {tils.map((til, i) => <TilCard til={til} index={i} />)}
+  </div>
+</Base>

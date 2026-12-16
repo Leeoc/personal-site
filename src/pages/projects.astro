@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectArt from '../components/ProjectArt.astro';
+import Empty from '../components/Empty.astro';
+import { active, past } from '../lib/projects';
+const h2 = 'text-[clamp(1.625rem,2.6vw,2.25rem)]/[1.2]';
+---
+
+<Base title="Projects" description="Things Lee O'Connell has built.">
+  <h1 class="pt-6 text-[clamp(2.375rem,4.85vw,4.375rem)]/[1.08] md:pt-14">Projects</h1>
+  <p class="copy mt-4 mb-10 max-w-[34em] text-[clamp(1.1875rem,1.55vw,1.375rem)]/[1.5] md:mb-14">Things I build for fun, mostly to make my own working day nicer.</p>
+
+  {active.length + past.length === 0 && <Empty title="Nothing here yet">I'm between projects. My older code is on <a href="https://github.com/leeoc" class="link">GitHub</a>.</Empty>}
+
+  {active.length > 0 && (
+    <section class="mb-10 md:mb-16">
+      <h2 class:list={[h2, 'flex items-center gap-3 mb-5']}><span class="size-3.5 rounded-full bg-[#2f9e5b]"></span>Working on now</h2>
+      {active.map((project) => (
+        <article class="grid gap-6 py-8 border-t-3 border-ink md:grid-cols-[1.25fr_1fr] md:items-center md:gap-12 md:py-10">
+          <ProjectArt project={project} />
+          <div>
+            <h3 class="text-[clamp(1.75rem,3vw,2.75rem)]/[1.1] first-letter:uppercase">{project.name}</h3>
+            <p class="copy mt-4 text-[clamp(1.1875rem,1.55vw,1.375rem)]/[1.5]">{project.description}</p>
+            {project.language && <p class="copy inline-block mt-5 px-4 py-1 border-2 border-ink rounded-full text-[1.0625rem]">{project.language}</p>}
+            <a href={project.repoUrl} class="link flex w-fit items-center h-11 mt-4 text-[1.125rem]">See it on GitHub</a>
+          </div>
+        </article>
+      ))}
+    </section>
+  )}
+
+  {past.length > 0 && (
+    <section>
+      <h2 class:list={[h2, 'mb-5']}>Past projects</h2>
+      {past.map((project) => (
+        <a href={project.url} class="group grid gap-1.5 py-5 border-t-3 border-ink md:grid-cols-[1fr_2fr_auto] md:items-baseline md:gap-10">
+          <h3 class="text-[clamp(1.1875rem,1.7vw,1.5rem)]/[1.25] underline-offset-6 first-letter:uppercase group-hover:underline">{project.name}</h3>
+          <p class="copy text-[1.1875rem]/[1.45]">{project.description}</p>
+          <span class="copy text-[1.0625rem] opacity-75">{project.year}</span>
+        </a>
+      ))}
+    </section>
+  )}
+</Base>
