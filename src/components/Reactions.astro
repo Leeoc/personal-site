@@ -1,0 +1,79 @@
+---
+interface Props {
+  id: string;
+}
+
+const { id } = Astro.props;
+// The names are stored with the counts, so changing one starts it again from zero.
+const reactions = [
+  { name: 'love', emoji: '❤️', label: 'Loved it' },
+  { name: 'learned', emoji: '💡', label: 'Learned something' },
+  { name: 'funny', emoji: '😂', label: 'Made me laugh' },
+];
+---
+
+<!-- Stays hidden if the counts can't load, for example with an ad blocker. -->
+<section id="reactions" hidden class="mt-14 pt-7 border-t-3 border-ink">
+  <h2 class="mb-4 text-[clamp(1.375rem,2vw,1.75rem)]/[1.2]">What did you think?</h2>
+  <div class="copy flex flex-wrap gap-3 text-[1.125rem]">
+    {reactions.map(({ name, emoji, label }) => (
+      <button
+        type="button"
+        data-event={`react-${name}-${id}`}
+        data-title={`${label}: ${id}`}
+        aria-pressed="false"
+        class="flex items-center gap-2 h-12 px-5 border-2 border-ink rounded-full cursor-pointer hover:bg-code aria-pressed:bg-sky aria-pressed:text-black aria-pressed:cursor-default"
+      >
+        <span aria-hidden="true">{emoji}</span>{label}<span data-count class="empty:hidden"></span>
+      </button>
+    ))}
+  </div>
+</section>
+
+<script>
+  import { goatcounter } from '../lib/goatcounter';
+
+  const section = document.querySelector<HTMLElement>('#reactions')!;
+
+  const setUp = async (button: HTMLButtonElement) => {
+    const event = button.dataset.event!;
+    const response = await fetch(`${goatcounter}/counter/${encodeURIComponent(event)}.json`);
+    // 404 only means nobody has clicked it yet
+    if (!response.ok && response.status !== 404) throw new Error(`GoatCounter: ${response.status}`);
+    let count = Number((await response.json()).count.replace(/\D/g, ''));
+
+    const show = () => {
+      button.querySelector('[data-count]')!.textContent = count ? String(count) : '';
+    };
+    const press = () => button.setAttribute('aria-pressed', 'true');
+
+    try {
+      const mine = Number(localStorage.getItem(event));
+      if (mine) press();
+      // GoatCounter's counts can be four hours old, so make sure the visitor's own click is in there.
+      count = Math.max(count, mine);
+    } catch {} // storage can be blocked
+    show();
+
+    button.addEventListener('click', () => {
+      // shortcut: a reaction can't be undone, GoatCounter only counts up
+      if (button.ariaPressed === 'true') return;
+      (window as any).goatcounter.count({ path: event, title: button.dataset.title, event: true });
+      count++;
+      press();
+      show();
+      try {
+        localStorage.setItem(event, String(count));
+      } catch {} // storage can be blocked
+    });
+  };
+
+  // Wait for count.js, see Base.astro.
+  addEventListener('load', async () => {
+    if (!(window as any).goatcounter?.count) return;
+    try {
+      await Promise.all([...section.querySelectorAll('button')].map(setUp));
+      section.hidden = false;
+    } catch {} // leave it hidden
+  });
+</script>

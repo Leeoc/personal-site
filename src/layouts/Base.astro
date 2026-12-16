@@ -4,6 +4,7 @@ import grotesk from '../assets/fonts/OverusedGrotesk-Regular.woff2?url';
 import syne from '../assets/fonts/Syne-ExtraBold.woff2?url';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { goatcounter } from '../lib/goatcounter';
 
 interface Props {
   title?: string;
@@ -53,5 +54,13 @@ const url = new URL(Astro.url.pathname, Astro.site);
       <slot />
     </main>
     <Footer />
+    <!-- Counts visits without cookies. Skips localhost. The integrity hash means it can't be swapped for another script. -->
+    <script
+      is:inline
+      async
+      src="https://gc.zgo.at/count.v5.js"
+      data-goatcounter={`${goatcounter}/count`}
+      crossorigin="anonymous"
+      integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
   </body>
 </html>
